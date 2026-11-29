@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://c6as6l8hpr5r"]
+
+[ext_resource type="Script" uid="uid://cobi2a2a64tx4" path="res://src/ui/main_menu.gd" id="1_script"]
+
+[node name="MainMenu" type="Control" unique_id=1720216550 node_paths=PackedStringArray("connect_panel", "lobby_panel", "player_name_input", "ip_input", "port_input", "host_button", "join_button", "status_label", "lobby_header_label", "player_list_container", "start_run_button", "disconnect_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+connect_panel = NodePath("CenterContainer/ConnectPanel")
+lobby_panel = NodePath("CenterContainer/LobbyPanel")
+player_name_input = NodePath("CenterContainer/ConnectPanel/Margin/VBox/NameRow/PlayerNameInput")
+ip_input = NodePath("CenterContainer/ConnectPanel/Margin/VBox/IpRow/IpInput")
+port_input = NodePath("CenterContainer/ConnectPanel/Margin/VBox/PortRow/PortInput")
+host_button = NodePath("CenterContainer/ConnectPanel/Margin/VBox/ButtonRow/HostButton")
+join_button = NodePath("CenterContainer/ConnectPanel/Margin/VBox/ButtonRow/JoinButton")
+status_label = NodePath("CenterContainer/ConnectPanel/Margin/VBox/StatusLabel")
+lobby_header_label = NodePath("CenterContainer/LobbyPanel/Margin/VBox/LobbyHeaderLabel")
+player_list_container = NodePath("CenterContainer/LobbyPanel/Margin/VBox/PlayerListContainer")
+start_run_button = NodePath("CenterContainer/LobbyPanel/Margin/VBox/ButtonRow/StartRunButton")
+disconnect_button = NodePath("CenterContainer/LobbyPanel/Margin/VBox/ButtonRow/DisconnectButton")
+
+[node name="Background" type="ColorRect" parent="." unique_id=80830070]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11, 0.1, 0.12, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=453913446]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ConnectPanel" type="PanelContainer" parent="CenterContainer" unique_id=355985496]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="CenterContainer/ConnectPanel" unique_id=263859665]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/ConnectPanel/Margin" unique_id=320476454]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/ConnectPanel/Margin/VBox" unique_id=1775442114]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "FORRRGE - Lobby"
+horizontal_alignment = 1
+
+[node name="NameRow" type="HBoxContainer" parent="CenterContainer/ConnectPanel/Margin/VBox" unique_id=924022335]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="CenterContainer/ConnectPanel/Margin/VBox/NameRow" unique_id=1761126091]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Player Name"
+
+[node name="PlayerNameInput" type="LineEdit" parent="CenterContainer/ConnectPanel/Margin/VBox/NameRow" unique_id=1916226918]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Blacksmith"
+placeholder_text = "Enter name..."
+
+[node name="IpRow" type="HBoxContainer" parent="CenterContainer/ConnectPanel/Margin/VBox" unique_id=1746171363]
+layout_mode = 2
+
+[node name="IpLabel" type="Label" parent="CenterContainer/ConnectPanel/Margin/VBox/IpRow" unique_id=915117599]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "IP Address"
+
+[node name="IpInput" type="LineEdit" parent="CenterContainer/ConnectPanel/Margin/VBox/IpRow" unique_id=2138296139]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "127.0.0.1"
+placeholder_text = "127.0.0.1"
+
+[node name="PortRow" type="HBoxContainer" parent="CenterContainer/ConnectPanel/Margin/VBox" unique_id=870159496]
+layout_mode = 2
+
+[node name="PortLabel" type="Label" parent="CenterContainer/ConnectPanel/Margin/VBox/PortRow" unique_id=1663230476]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Port"
+
+[node name="PortInput" type="SpinBox" parent="CenterContainer/ConnectPanel/Margin/VBox/PortRow" unique_id=1002188474]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 1024.0
+max_value = 65535.0
+value = 7777.0
+
+[node name="ButtonRow" type="HBoxContainer" parent="CenterContainer/ConnectPanel/Margin/VBox" unique_id=2137379208]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HostButton" type="Button" parent="CenterContainer/ConnectPanel/Margin/VBox/ButtonRow" unique_id=1534921032]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Host Lobby"
+
+[node name="JoinButton" type="Button" parent="CenterContainer/ConnectPanel/Margin/VBox/ButtonRow" unique_id=1189451293]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Join Lobby"
+
+[node name="StatusLabel" type="Label" parent="CenterContainer/ConnectPanel/Margin/VBox" unique_id=702999334]
+layout_mode = 2
+text = "Ready to connect."
+horizontal_alignment = 1
+
+[node name="LobbyPanel" type="PanelContainer" parent="CenterContainer" unique_id=763407436]
+visible = false
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="CenterContainer/LobbyPanel" unique_id=1273377405]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/LobbyPanel/Margin" unique_id=875506203]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LobbyHeaderLabel" type="Label" parent="CenterContainer/LobbyPanel/Margin/VBox" unique_id=2137035060]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Lobby (0 / 6)"
+horizontal_alignment = 1
+
+[node name="PlayerListContainer" type="VBoxContainer" parent="CenterContainer/LobbyPanel/Margin/VBox" unique_id=1859561568]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ButtonRow" type="HBoxContainer" parent="CenterContainer/LobbyPanel/Margin/VBox" unique_id=1093806570]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StartRunButton" type="Button" parent="CenterContainer/LobbyPanel/Margin/VBox/ButtonRow" unique_id=1294485264]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Start Run"
+
+[node name="DisconnectButton" type="Button" parent="CenterContainer/LobbyPanel/Margin/VBox/ButtonRow" unique_id=1074521240]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Disconnect"

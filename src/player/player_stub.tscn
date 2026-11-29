@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dqvh5dpdiw7nv"]
+
+[ext_resource type="Script" uid="uid://b1eaypm7vxutu" path="res://src/player/player_stub.gd" id="1_script"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_sync"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+
+[node name="PlayerStub" type="CharacterBody3D" unique_id=198970483 node_paths=PackedStringArray("mesh_instance", "name_label", "synchronizer")]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_script")
+mesh_instance = NodePath("MeshInstance3D")
+name_label = NodePath("NameLabel")
+synchronizer = NodePath("MultiplayerSynchronizer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1692018602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=43302576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_body")
+
+[node name="NameLabel" type="Label3D" parent="." unique_id=802811069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+billboard = 1
+text = "Blacksmith"
+font_size = 48
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=284541658]
+replication_config = SubResource("SceneReplicationConfig_sync")

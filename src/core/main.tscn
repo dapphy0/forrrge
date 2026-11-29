@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://um6m30ovagrv"]
+
+[ext_resource type="Script" uid="uid://yv1b4hpdg70s" path="res://src/core/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://c6as6l8hpr5r" path="res://src/ui/main_menu.tscn" id="2_menu"]
+[ext_resource type="PackedScene" uid="uid://cbft07fjft3fh" path="res://src/ui/player_hud.tscn" id="3_hud"]
+
+[node name="Main" type="Node" unique_id=1885335902 node_paths=PackedStringArray("level_container", "players_container", "persistent_items_container", "player_spawner", "item_spawner", "main_menu", "player_hud")]
+script = ExtResource("1_main")
+level_container = NodePath("LevelContainer")
+players_container = NodePath("PlayersContainer")
+persistent_items_container = NodePath("PersistentItemsContainer")
+player_spawner = NodePath("PlayerSpawner")
+item_spawner = NodePath("ItemSpawner")
+main_menu = NodePath("UILayer/MainMenu")
+player_hud = NodePath("UILayer/PlayerHUD")
+
+[node name="LevelContainer" type="Node3D" parent="." unique_id=1809753489]
+
+[node name="PlayersContainer" type="Node3D" parent="." unique_id=976983564]
+
+[node name="PersistentItemsContainer" type="Node3D" parent="." unique_id=793216507]
+
+[node name="PlayerSpawner" type="MultiplayerSpawner" parent="." unique_id=505430423]
+_spawnable_scenes = PackedStringArray("uid://61xc40u47462")
+spawn_path = NodePath("../PlayersContainer")
+
+[node name="ItemSpawner" type="MultiplayerSpawner" parent="." unique_id=862443074]
+_spawnable_scenes = PackedStringArray("uid://by2m4uly6xkxe", "uid://b0biaann74qrq", "uid://drn7bx4h5jhqw")
+spawn_path = NodePath("../PersistentItemsContainer")
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=176220890]
+
+[node name="MainMenu" parent="UILayer" unique_id=1704486263 instance=ExtResource("2_menu")]
+
+[node name="PlayerHUD" parent="UILayer" unique_id=706582325 instance=ExtResource("3_hud")]
+visible = false

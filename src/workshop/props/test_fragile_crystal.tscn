@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://drn7bx4h5jhqw"]
+
+[ext_resource type="Script" uid="uid://bo4qnrxgnl36" path="res://src/workshop/props/fragile_crystal.gd" id="1_crystal"]
+[ext_resource type="Script" uid="uid://dxb0q5kwjeach" path="res://src/components/grabbable_component.gd" id="2_grab"]
+[ext_resource type="Script" uid="uid://noijmow3yrrs" path="res://src/components/noise_emitter_component.gd" id="3_noise"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_crystal"]
+height = 1.1
+radius = 0.32
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_crystal"]
+albedo_color = Color(0.18, 0.85, 0.96, 1)
+roughness = 0.15
+emission_enabled = true
+emission = Color(0.12, 0.78, 0.95, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_crystal"]
+material = SubResource("StandardMaterial3D_crystal")
+top_radius = 0.08
+bottom_radius = 0.34
+height = 1.1
+radial_segments = 6
+rings = 1
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_crystal"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+
+[node name="TestFragileCrystal" type="RigidBody3D" unique_id=43955708 node_paths=PackedStringArray("grabbable", "crystal_mesh")]
+collision_layer = 4
+collision_mask = 23
+mass = 12.0
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_crystal")
+grabbable = NodePath("GrabbableComponent")
+crystal_mesh = NodePath("MeshInstance3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1209269332]
+shape = SubResource("CylinderShape3D_crystal")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1582374817]
+mesh = SubResource("CylinderMesh_crystal")
+
+[node name="NoiseEmitterComponent" type="Node" parent="." unique_id=1150903394 node_paths=PackedStringArray("source_node")]
+script = ExtResource("3_noise")
+source_node = NodePath("..")
+
+[node name="GrabbableComponent" type="Node" parent="." unique_id=215753762 node_paths=PackedStringArray("noise_emitter")]
+script = ExtResource("2_grab")
+item_name = "Fragile Crystal"
+weight_kg = 12.0
+required_lift_strength = 0.8
+is_fragile = true
+impact_damage_threshold = 5.0
+noise_emitter = NodePath("../NoiseEmitterComponent")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=889672967]
+replication_config = SubResource("SceneReplicationConfig_crystal")

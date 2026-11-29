@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://61xc40u47462"]
+
+[ext_resource type="Script" uid="uid://chi0rmwwl185u" path="res://src/player/player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://e5ogtj2nbmta" path="res://src/components/health_component.gd" id="2_health"]
+[ext_resource type="Script" uid="uid://noijmow3yrrs" path="res://src/components/noise_emitter_component.gd" id="3_noise"]
+[ext_resource type="Script" uid="uid://chiitb4ajeguf" path="res://src/components/grabber_component.gd" id="4_grabber"]
+[ext_resource type="Script" uid="uid://cwmvbae6eg21r" path="res://src/components/voice_chat_component.gd" id="5_voice"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.38
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_torso"]
+radius = 0.38
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_visor"]
+albedo_color = Color(0.12, 0.14, 0.18, 1)
+metallic = 0.6
+roughness = 0.25
+
+[sub_resource type="BoxMesh" id="BoxMesh_visor"]
+material = SubResource("StandardMaterial3D_visor")
+size = Vector3(0.48, 0.16, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_beam"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.25, 0.92, 1, 0.72)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_beam"]
+material = SubResource("StandardMaterial3D_beam")
+top_radius = 0.022
+bottom_radius = 0.022
+height = 1.0
+radial_segments = 8
+rings = 1
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_player"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+properties/2/path = NodePath(".:head_pitch")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:grab_distance")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath(".:grab_rotate_delta")
+properties/4/spawn = true
+properties/4/replication_mode = 1
+properties/5/path = NodePath(".:is_crouching")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+properties/6/path = NodePath(".:is_speaking")
+properties/6/spawn = true
+properties/6/replication_mode = 2
+properties/7/path = NodePath(".:grabbed_item_path")
+properties/7/spawn = true
+properties/7/replication_mode = 2
+
+[node name="Player" type="CharacterBody3D" unique_id=896902502 node_paths=PackedStringArray("collision_shape", "torso_mesh", "visor_mesh", "name_tag", "head", "camera", "interact_ray", "health_component", "noise_emitter", "grabber_component", "voice_component", "synchronizer")]
+collision_layer = 2
+collision_mask = 23
+script = ExtResource("1_player")
+collision_shape = NodePath("CollisionShape3D")
+torso_mesh = NodePath("BodyMesh/TorsoMesh")
+visor_mesh = NodePath("BodyMesh/VisorMesh")
+name_tag = NodePath("NameTag")
+head = NodePath("Head")
+camera = NodePath("Head/Camera3D")
+interact_ray = NodePath("Head/InteractRay")
+health_component = NodePath("HealthComponent")
+noise_emitter = NodePath("NoiseEmitterComponent")
+grabber_component = NodePath("GrabberComponent")
+voice_component = NodePath("VoiceChatComponent")
+synchronizer = NodePath("MultiplayerSynchronizer")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2145583254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="BodyMesh" type="Node3D" parent="." unique_id=2118385089]
+
+[node name="TorsoMesh" type="MeshInstance3D" parent="BodyMesh" unique_id=972079669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_torso")
+
+[node name="VisorMesh" type="MeshInstance3D" parent="BodyMesh" unique_id=427866570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.48, -0.32)
+mesh = SubResource("BoxMesh_visor")
+
+[node name="NameTag" type="Label3D" parent="." unique_id=1621223930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)
+billboard = 1
+text = "Blacksmith"
+font_size = 44
+
+[node name="Head" type="Node3D" parent="." unique_id=476519184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=969666311]
+
+[node name="InteractRay" type="RayCast3D" parent="Head" unique_id=1766944402]
+target_position = Vector3(0, 0, -3.5)
+collision_mask = 12
+
+[node name="GrabBeamVisual" type="MeshInstance3D" parent="Head" unique_id=467109250]
+top_level = true
+visible = false
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_beam")
+
+[node name="VoiceAudio3D" type="AudioStreamPlayer3D" parent="Head" unique_id=856584885]
+unit_size = 3.0
+max_distance = 28.0
+bus = &"Voice"
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1778286614]
+script = ExtResource("2_health")
+
+[node name="NoiseEmitterComponent" type="Node" parent="." unique_id=421134090 node_paths=PackedStringArray("source_node")]
+script = ExtResource("3_noise")
+source_node = NodePath("..")
+
+[node name="GrabberComponent" type="Node" parent="." unique_id=1324373471 node_paths=PackedStringArray("player", "head", "interact_ray", "grab_beam_visual")]
+script = ExtResource("4_grabber")
+player = NodePath("..")
+head = NodePath("../Head")
+interact_ray = NodePath("../Head/InteractRay")
+grab_beam_visual = NodePath("../Head/GrabBeamVisual")
+
+[node name="VoiceChatComponent" type="Node" parent="." unique_id=1753421212 node_paths=PackedStringArray("player", "noise_emitter", "voice_player_3d")]
+script = ExtResource("5_voice")
+player = NodePath("..")
+noise_emitter = NodePath("../NoiseEmitterComponent")
+voice_player_3d = NodePath("../Head/VoiceAudio3D")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1003558687]
+replication_config = SubResource("SceneReplicationConfig_player")

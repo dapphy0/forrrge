@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://by2m4uly6xkxe"]
+
+[ext_resource type="Script" uid="uid://dxb0q5kwjeach" path="res://src/components/grabbable_component.gd" id="1_grab"]
+[ext_resource type="Script" uid="uid://noijmow3yrrs" path="res://src/components/noise_emitter_component.gd" id="2_noise"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_crate"]
+size = Vector3(0.65, 0.65, 0.65)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_crate"]
+albedo_color = Color(0.42, 0.56, 0.3, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="BoxMesh_crate"]
+material = SubResource("StandardMaterial3D_crate")
+size = Vector3(0.65, 0.65, 0.65)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_crate"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 2
+
+[node name="TestLightCrate" type="RigidBody3D" unique_id=76177423]
+collision_layer = 4
+collision_mask = 23
+mass = 8.0
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=273122811]
+shape = SubResource("BoxShape3D_crate")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1879480306]
+mesh = SubResource("BoxMesh_crate")
+
+[node name="NoiseEmitterComponent" type="Node" parent="." unique_id=1365379873 node_paths=PackedStringArray("source_node")]
+script = ExtResource("2_noise")
+source_node = NodePath("..")
+
+[node name="GrabbableComponent" type="Node" parent="." unique_id=103586237 node_paths=PackedStringArray("noise_emitter")]
+script = ExtResource("1_grab")
+item_name = "Light Crate"
+weight_kg = 8.0
+required_lift_strength = 0.7
+noise_emitter = NodePath("../NoiseEmitterComponent")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=281423785]
+replication_config = SubResource("SceneReplicationConfig_crate")

@@ -31,6 +31,7 @@ func _ready() -> void:
 	EventBus.connection_failed.connect(_on_connection_failed)
 	EventBus.server_disconnected.connect(_on_server_disconnected)
 	EventBus.lobby_updated.connect(_on_lobby_updated)
+	EventBus.returned_to_menu.connect(_on_returned_to_menu)
 
 	_show_connect_view()
 	if NetworkManager.is_connected_to_network():
@@ -83,6 +84,11 @@ func _on_connection_failed(reason: String) -> void:
 func _on_server_disconnected() -> void:
 	_show_connect_view()
 	_set_status("Server disconnected.")
+
+
+func _on_returned_to_menu() -> void:
+	_show_connect_view()
+	_set_status("Ready to connect.")
 
 
 func _on_lobby_updated(players: Dictionary) -> void:

@@ -1,6 +1,7 @@
 extends Node
 
 ## Manages peer connections, transport abstraction, lobby registration, and scene transitions.
+## Never uses change_scene_to_file; persistent Main swaps levels via EventBus signals.
 
 enum TransportType {
 	ENET,
@@ -11,11 +12,13 @@ const MAX_PLAYERS: int = 6
 const DEFAULT_PORT: int = 7777
 const DEFAULT_IP: String = "127.0.0.1"
 const GAME_SCENE_PATH: String = "res://src/workshop/workshop_test.tscn"
-const MENU_SCENE_PATH: String = "res://src/ui/main_menu.tscn"
 
 var transport_type: TransportType = TransportType.ENET
 var local_player_name: String = "Blacksmith"
 var is_game_in_progress: bool = false
+
+var _pending_scene_path: String = ""
+var _scene_ready_peers: Dictionary = {}
 
 
 func _ready() -> void:
@@ -71,12 +74,12 @@ func disconnect_from_game(return_to_menu: bool = true) -> void:
 		existing_peer.close()
 	multiplayer.multiplayer_peer = null
 	is_game_in_progress = false
+	_pending_scene_path = ""
+	_scene_ready_peers.clear()
 	GameState.clear_players()
 
-	if return_to_menu and is_inside_tree():
-		var current_scene: Node = get_tree().current_scene
-		if current_scene == null or current_scene.scene_file_path != MENU_SCENE_PATH:
-			get_tree().change_scene_to_file(MENU_SCENE_PATH)
+	if return_to_menu:
+		EventBus.returned_to_menu.emit()
 
 
 func is_connected_to_network() -> bool:
@@ -98,9 +101,26 @@ func start_game_for_all(scene_path: String = GAME_SCENE_PATH) -> void:
 		return
 
 	is_game_in_progress = true
+	_pending_scene_path = scene_path
+	_scene_ready_peers.clear()
 	GameState.set_phase(GameState.PHASE_WORKSHOP)
 	GameState.broadcast_state()
 	_rpc_load_game_scene.rpc(scene_path)
+
+
+func notify_scene_ready(scene_path: String) -> void:
+	if not is_connected_to_network():
+		return
+	_rpc_peer_scene_ready.rpc_id(1, scene_path)
+
+
+func are_all_peers_scene_ready(scene_path: String) -> bool:
+	if _pending_scene_path != scene_path or GameState.players.is_empty():
+		return false
+	for peer_id: int in GameState.players.keys():
+		if not _scene_ready_peers.has(peer_id):
+			return false
+	return true
 
 
 func _create_host_peer(port: int) -> MultiplayerPeer:
@@ -165,8 +185,11 @@ func _on_peer_connected(peer_id: int) -> void:
 func _on_peer_disconnected(peer_id: int) -> void:
 	if not multiplayer.is_server():
 		return
+	_scene_ready_peers.erase(peer_id)
 	GameState.unregister_player(peer_id)
 	GameState.broadcast_state()
+	if not _pending_scene_path.is_empty() and are_all_peers_scene_ready(_pending_scene_path):
+		EventBus.all_peers_scene_ready.emit(_pending_scene_path)
 
 
 @rpc("any_peer", "call_remote", "reliable")
@@ -186,7 +209,20 @@ func _rpc_register_player(player_name: String) -> void:
 func _rpc_load_game_scene(scene_path: String) -> void:
 	is_game_in_progress = true
 	EventBus.game_started.emit(scene_path)
-	get_tree().change_scene_to_file(scene_path)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func _rpc_peer_scene_ready(scene_path: String) -> void:
+	if not multiplayer.is_server():
+		return
+	var sender_id: int = multiplayer.get_remote_sender_id()
+	if sender_id == 0:
+		sender_id = 1
+	if scene_path != _pending_scene_path:
+		return
+	_scene_ready_peers[sender_id] = true
+	if are_all_peers_scene_ready(scene_path):
+		EventBus.all_peers_scene_ready.emit(scene_path)
 
 
 func _sanitize_name(raw_name: String, fallback: String) -> String:

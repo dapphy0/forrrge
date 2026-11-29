@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://cbft07fjft3fh"]
+
+[ext_resource type="Script" uid="uid://doxfqdj8hvbuk" path="res://src/ui/player_hud.gd" id="1_hud"]
+
+[node name="PlayerHUD" type="Control" unique_id=540884888 node_paths=PackedStringArray("crosshair_dot", "prompt_label", "health_bar", "stamina_bar", "mic_label", "pause_overlay", "resume_button", "leave_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+crosshair_dot = NodePath("CrosshairDot")
+prompt_label = NodePath("PromptLabel")
+health_bar = NodePath("BottomLeftPanel/Margin/VBox/HealthRow/HealthBar")
+stamina_bar = NodePath("BottomLeftPanel/Margin/VBox/StaminaRow/StaminaBar")
+mic_label = NodePath("BottomLeftPanel/Margin/VBox/MicLabel")
+pause_overlay = NodePath("PauseOverlay")
+resume_button = NodePath("PauseOverlay/Center/Panel/Margin/VBox/ResumeButton")
+leave_button = NodePath("PauseOverlay/Center/Panel/Margin/VBox/LeaveButton")
+
+[node name="CrosshairDot" type="ColorRect" parent="." unique_id=1112198581]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.85)
+
+[node name="PromptLabel" type="Label" parent="." unique_id=1929205367]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = 24.0
+offset_right = 260.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BottomLeftPanel" type="PanelContainer" parent="." unique_id=76911141]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -150.0
+offset_right = 330.0
+offset_bottom = -20.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="BottomLeftPanel" unique_id=595723276]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="BottomLeftPanel/Margin" unique_id=68407896]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="HealthRow" type="HBoxContainer" parent="BottomLeftPanel/Margin/VBox" unique_id=1716388814]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HealthText" type="Label" parent="BottomLeftPanel/Margin/VBox/HealthRow" unique_id=1799584768]
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+text = "Health"
+
+[node name="HealthBar" type="ProgressBar" parent="BottomLeftPanel/Margin/VBox/HealthRow" unique_id=1004004388]
+layout_mode = 2
+size_flags_horizontal = 3
+value = 100.0
+show_percentage = false
+
+[node name="StaminaRow" type="HBoxContainer" parent="BottomLeftPanel/Margin/VBox" unique_id=348402472]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="StaminaText" type="Label" parent="BottomLeftPanel/Margin/VBox/StaminaRow" unique_id=426050778]
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+text = "Stamina"
+
+[node name="StaminaBar" type="ProgressBar" parent="BottomLeftPanel/Margin/VBox/StaminaRow" unique_id=1333720860]
+layout_mode = 2
+size_flags_horizontal = 3
+value = 100.0
+show_percentage = false
+
+[node name="MicLabel" type="Label" parent="BottomLeftPanel/Margin/VBox" unique_id=474443655]
+layout_mode = 2
+text = "[V] Mic"
+
+[node name="ControlsHint" type="Label" parent="BottomLeftPanel/Margin/VBox" unique_id=775038437]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "WASD Move | Shift Sprint | Ctrl Crouch | ESC Pause"
+
+[node name="PauseOverlay" type="ColorRect" parent="." unique_id=376940182]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.05, 0.07, 0.68)
+
+[node name="Center" type="CenterContainer" parent="PauseOverlay" unique_id=714699643]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="PauseOverlay/Center" unique_id=1725705253]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="PauseOverlay/Center/Panel" unique_id=100597091]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="PauseOverlay/Center/Panel/Margin" unique_id=653776456]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="PauseOverlay/Center/Panel/Margin/VBox" unique_id=2045350085]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PauseOverlay/Center/Panel/Margin/VBox" unique_id=420150823]
+layout_mode = 2
+text = "Resume"
+
+[node name="LeaveButton" type="Button" parent="PauseOverlay/Center/Panel/Margin/VBox" unique_id=2010829195]
+layout_mode = 2
+text = "Leave to Menu"

@@ -112,6 +112,17 @@ func get_sorted_peer_ids() -> Array[int]:
 	return ids
 
 
+## Scales heavy-lift thresholds by party size:
+## 1 player -> 0.75 (solo can drag heavy safes slowly along the floor)
+## 2 players -> 1.0 (2 players combining 2.0 strength effortlessly lift 1.8 safes)
+## 3-6 players -> slight upward scaling (+0.08 per extra smith).
+func get_player_scale_factor() -> float:
+	var count: int = maxi(1, players.size())
+	if count == 1:
+		return 0.75
+	return 1.0 + float(count - 2) * 0.08
+
+
 func set_phase(new_phase: String) -> void:
 	if current_phase == new_phase:
 		return
